@@ -14,11 +14,11 @@ var (
 )
 
 func withRequestEditorFns(c *apilogapi.Client) error {
-	c.Client = sdkuseragent.WrapDoer(c.Client)
 	c.RequestEditors = []apilogapi.RequestEditorFn{
 		func(ctx context.Context, req *http.Request) error {
 			client.SetReferer(ctx, req)
 			client.SetTraceID(ctx, req)
+			sdkuseragent.Set(req)
 			return client.SetSigV1(req)
 		},
 	}
