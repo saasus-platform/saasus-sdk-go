@@ -8,10 +8,11 @@ See the documentation [Implementation sample](https://github.com/saasus-platform
 
 ## SDK version
 
-The SDK uses the version committed in `VERSION` to identify itself in the
-`User-Agent` header, including when built from a local source checkout.
+The SDK sends `SaaSus-SDK-go/<version>` in the `User-Agent` header. The version
+comes from `VERSION`, which `update-version.sh` keeps in sync with
+`internal/sdkuseragent/version.go`.
 
-The API release workflow sets the `VERSION` environment variable when running
-`generate.sh`. For a manual release, run `sh update-version.sh vX.Y.Z` before
-creating the tag and commit both `VERSION` and the generated Go version file.
-CI verifies that the files agree and that the release tag matches them.
+The API release workflow runs `sh update-version.sh vX.Y.Z` before regenerating
+the SDK. For a manual release, run the same command before creating the tag and
+commit both files. CI runs `sh update-version.sh --check` to verify that the
+files agree and that a release tag matches them.

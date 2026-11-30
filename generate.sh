@@ -14,8 +14,3 @@ mkdir -p generated/${PACKAGE_NAME}api
 
 oapi-codegen -generate types -package "${PACKAGE_NAME}api" "$FILE_NAME" > "generated/${PACKAGE_NAME}api/types.gen.go"
 oapi-codegen -generate client -package "${PACKAGE_NAME}api" "$FILE_NAME" > "generated/${PACKAGE_NAME}api/client.gen.go"
-
-# The API release workflow exports VERSION when regenerating the SDK.
-if [ -n "${VERSION:-}" ]; then
-    sh ./update-version.sh "$VERSION"
-fi
