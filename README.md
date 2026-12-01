@@ -14,5 +14,9 @@ comes from `VERSION`, which `update-version.sh` keeps in sync with
 
 The API release workflow runs `sh update-version.sh vX.Y.Z` before regenerating
 the SDK. For a manual release, run the same command before creating the tag and
-commit both files. CI runs `sh update-version.sh --check` to verify that the
-files agree and that a release tag matches them.
+commit both files. CI runs `sh update-version.sh --check` on pull requests to
+verify that the files agree.
+
+`sdkuseragent.Set` runs in the client's request editor, before per-call
+request editors. A per-call editor that sets `User-Agent` replaces the value,
+including the SDK identifier.
