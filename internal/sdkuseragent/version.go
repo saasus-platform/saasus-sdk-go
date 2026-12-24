@@ -2,4 +2,4 @@
 
 package sdkuseragent
 
-const Version = "1.13.18"
+const Version = "1.13.22"
