@@ -136,6 +136,15 @@ type MeteringUnitDatePeriodCounts struct {
 	MeteringUnitName string `json:"metering_unit_name"`
 }
 
+// MeteringUnitLimit defines model for MeteringUnitLimit.
+type MeteringUnitLimit struct {
+	// MeteringUnitName Name of an existing metering unit
+	MeteringUnitName string `json:"metering_unit_name"`
+
+	// UpperCount Usage limit for the metering unit
+	UpperCount int64 `json:"upper_count"`
+}
+
 // MeteringUnitMonthCount defines model for MeteringUnitMonthCount.
 type MeteringUnitMonthCount struct {
 	// Count Count
@@ -302,6 +311,9 @@ type PricingPlan struct {
 	// Id Universally Unique Identifier
 	Id Uuid `json:"id"`
 
+	// MeteringUnitLimits Configured usage limits. The list is empty when no limits are configured.
+	MeteringUnitLimits []MeteringUnitLimit `json:"metering_unit_limits"`
+
 	// Name Pricing plan name
 	Name         string        `json:"name"`
 	PricingMenus []PricingMenu `json:"pricing_menus"`
@@ -317,6 +329,9 @@ type PricingPlanProps struct {
 
 	// DisplayName Pricing plan display name
 	DisplayName string `json:"display_name"`
+
+	// MeteringUnitLimits Configured usage limits. The list is empty when no limits are configured.
+	MeteringUnitLimits []MeteringUnitLimit `json:"metering_unit_limits"`
 
 	// Name Pricing plan name
 	Name         string        `json:"name"`
@@ -666,6 +681,9 @@ type SavePricingPlanParam struct {
 
 	// MenuIds Menu ID to be added to the pricing plan
 	MenuIds []Uuid `json:"menu_ids"`
+
+	// MeteringUnitLimits Usage limits independent of billing. On update, omit to preserve, send an empty array to clear, or provide the complete replacement list.
+	MeteringUnitLimits *[]MeteringUnitLimit `json:"metering_unit_limits,omitempty"`
 
 	// Name Pricing plan name
 	Name string `json:"name"`

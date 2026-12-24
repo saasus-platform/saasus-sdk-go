@@ -2949,6 +2949,7 @@ type CreatePricingPlanResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	JSON201      *PricingPlan
+	JSON400      *Error
 	JSON500      *Error
 }
 
@@ -3061,6 +3062,7 @@ func (r GetPricingPlanResponse) StatusCode() int {
 type UpdatePricingPlanResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	JSON400      *Error
 	JSON500      *Error
 }
 
@@ -4444,6 +4446,13 @@ func ParseCreatePricingPlanResponse(rsp *http.Response) (*CreatePricingPlanRespo
 		}
 		response.JSON201 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest Error
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -4588,6 +4597,13 @@ func ParseUpdatePricingPlanResponse(rsp *http.Response) (*UpdatePricingPlanRespo
 	}
 
 	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest Error
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {

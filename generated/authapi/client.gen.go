@@ -7573,6 +7573,7 @@ func (r FindNotificationMessagesResponse) StatusCode() int {
 type UpdateNotificationMessagesResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	JSON400      *Error
 	JSON500      *Error
 }
 
@@ -11592,6 +11593,13 @@ func ParseUpdateNotificationMessagesResponse(rsp *http.Response) (*UpdateNotific
 	}
 
 	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest Error
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
